@@ -125,17 +125,12 @@ function changeLang(lang) {
   localStorage.setItem("selectedLang", lang);
 
   // تغيير اتجاه الصفحة
-  if (lang === "ar") {
-    document.documentElement.setAttribute("dir", "rtl");
-    document.body.classList.add("rtl");
-  } else {
-    document.documentElement.setAttribute("dir", "ltr");
-    document.body.classList.remove("rtl");
-  }
+  // الاتجاه اتحدد خلاص في <head>
+  // هنا بس نغير لو المستخدم ضغط زر
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.body.classList.toggle("rtl", lang === "ar");
 
-  // تحديث أزرار الكاروسيل حسب الاتجاه
   updateCarouselButtons();
-
   // تحميل نصوص اللغة
   fetch(`assets/i18n/${lang}.json`)
     .then((res) => res.json())

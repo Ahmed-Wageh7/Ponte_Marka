@@ -51,6 +51,16 @@
         href="assets/fontawesome-free-7.1.0-web/css/all.min.css"
       />
     </noscript>
+    <script>
+      (function () {
+        const lang = localStorage.getItem("selectedLang") || "en";
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        if (lang === "ar") {
+          document.documentElement.classList.add("rtl");
+        }
+      })();
+    </script>
 
     <!-- GLightbox -->
     <link
